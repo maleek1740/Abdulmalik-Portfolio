@@ -1,11 +1,10 @@
-import { Check, Copy, Download, Printer, Sparkles } from 'lucide-react';
+import { Download, Printer, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import {
   ALL_SKILLS,
   EXPERIENCES,
   PROFILE,
   SKILL_GROUPS,
-  formatPlainTextCv,
 } from '../data/profileData';
 import { AccentTheme, CvTemplate, downloadCvPdf } from '../utils/generateCvPdf';
 
@@ -64,7 +63,6 @@ export function CvStudio() {
   const [accent, setAccent] = useState<AccentTheme>('cobalt');
   const [showAvailability, setShowAvailability] = useState(true);
   const [includePhoto, setIncludePhoto] = useState(true);
-  const [copiedCanvaText, setCopiedCanvaText] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
 
   const theme = ACCENT_MAP[accent];
@@ -85,16 +83,6 @@ export function CvStudio() {
 
   const handlePrintPdf = () => {
     window.print();
-  };
-
-  const handleCopyForCanva = async () => {
-    try {
-      await navigator.clipboard.writeText(formatPlainTextCv());
-      setCopiedCanvaText(true);
-      setTimeout(() => setCopiedCanvaText(false), 2500);
-    } catch {
-      // Fallback ignored if clipboard permissions are restricted
-    }
   };
 
   return (
@@ -129,24 +117,6 @@ export function CvStudio() {
             >
               <Printer className="h-4 w-4" />
               Print
-            </button>
-
-            <button
-              type="button"
-              onClick={handleCopyForCanva}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {copiedCanvaText ? (
-                <>
-                  <Check className="h-4 w-4 text-emerald-600" />
-                  Copied for Canva
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" />
-                  Copy Text for Canva
-                </>
-              )}
             </button>
           </div>
         </div>
