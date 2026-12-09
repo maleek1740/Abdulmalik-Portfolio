@@ -1,8 +1,6 @@
 import {
-  ArrowRight,
   ArrowUpRight,
   Download,
-  FileText,
   Layers,
   Mail,
   MapPin,
@@ -11,10 +9,13 @@ import {
 } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { CvStudio } from './components/CvStudio';
+import { DesignLightbox } from './components/DesignLightbox';
 import { PortfolioHeader } from './components/PortfolioHeader';
 import { ProjectLightbox } from './components/ProjectLightbox';
 import {
+  DesignWorkItem,
   EXPERIENCES,
+  GRAPHIC_DESIGNS,
   KPI_HIGHLIGHTS,
   PROFILE,
   PROJECTS,
@@ -29,6 +30,7 @@ export default function App() {
   const [activeMode, setActiveMode] = useState<'portfolio' | 'cv'>('portfolio');
   const [workFilter, setWorkFilter] = useState<WorkFilter>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedDesign, setSelectedDesign] = useState<DesignWorkItem | null>(null);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [portraitImgFailed, setPortraitImgFailed] = useState(false);
   const [failedProjectIds, setFailedProjectIds] = useState<Record<string, boolean>>({});
@@ -188,15 +190,6 @@ export default function App() {
                     <Download className="h-4 w-4" />
                     {downloadingCv ? 'Preparing PDF...' : 'Download CV (PDF)'}
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleModeSwitch('cv')}
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-900 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-                  >
-                    <FileText className="h-4 w-4" />
-                    Customize CV
-                  </button>
                 </div>
               </div>
 
@@ -255,11 +248,11 @@ export default function App() {
                   <span>·</span>
                   <span>Website &amp; web-app systems</span>
                   <span>·</span>
+                  <span>Graphic design &amp; brand identity</span>
+                  <span>·</span>
                   <span>AI tools &amp; workflow optimization</span>
                   <span>·</span>
                   <span>Building Shop Link</span>
-                  <span>·</span>
-                  <span>B.Sc. Computer Science</span>
                   <span>·</span>
                 </div>
               ))}
@@ -272,7 +265,7 @@ export default function App() {
               <div>
                 <p className="text-xs font-medium text-blue-600 mb-2">Selected Work</p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-                  Commerce systems and practical builds.
+                  Projects &amp; Storefront Work
                 </h2>
               </div>
 
@@ -395,6 +388,70 @@ export default function App() {
                 );
               })}
             </div>
+
+            {/* ADDITIONAL CREATIVE WORK (SUBTLE / NON-BOLD) */}
+            <div className="mt-16 pt-12 border-t border-slate-200">
+              <div className="max-w-2xl mb-8">
+                <p className="text-xs text-slate-500 mb-1.5">
+                  Additional Creative Work
+                </p>
+                <h3 className="font-sans text-lg sm:text-xl font-normal tracking-tight text-slate-800">
+                  Graphic design, brand marks, and promotional flyers
+                </h3>
+                <p className="mt-2 text-sm text-slate-500 leading-relaxed">
+                  Alongside my Shopify and web development work, I also design logos, event posters, and storefront graphics.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {GRAPHIC_DESIGNS.map((item) => (
+                  <article
+                    key={item.id}
+                    onClick={() => setSelectedDesign(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedDesign(item);
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:border-slate-300 hover:shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                      item.wide ? 'sm:col-span-2' : ''
+                    }`}
+                  >
+                    <div
+                      className={`w-full overflow-hidden border-b border-slate-100 ${item.surfaceBg} ${
+                        item.wide ? 'aspect-[2/1] lg:aspect-auto lg:flex-1 p-4 sm:p-6' : 'aspect-square'
+                      } ${item.fitMode === 'contain' && !item.wide ? 'p-7' : ''}`}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        referrerPolicy="no-referrer"
+                        className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.02] ${
+                          item.fitMode === 'contain'
+                            ? 'object-contain'
+                            : 'object-cover object-top'
+                        }`}
+                      />
+                    </div>
+
+                    <div className="p-4 flex items-center justify-between gap-4">
+                      <div className="min-w-0">
+                        <p className="text-xs text-slate-500 truncate">
+                          {item.discipline} · {item.client}
+                        </p>
+                        <h4 className="font-sans text-sm font-normal text-slate-800 group-hover:text-blue-600 transition-colors truncate mt-0.5">
+                          {item.title}
+                        </h4>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-blue-600 shrink-0" />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </section>
 
           {/* PROFESSIONAL EXPERIENCE & EDUCATION */}
@@ -423,10 +480,10 @@ export default function App() {
                       Experience &amp; Education
                     </p>
                     <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-                      Operational rigor meets web engineering.
+                      5+ years in retail, sales, and store operations.
                     </h2>
                     <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-                      Over five years leading revenue targets, retail inventory verification, and Shopify backend accuracy—backed by a Computer Science degree.
+                      Hands-on experience driving sales, managing daily inventory, and keeping Shopify storefronts accurate—backed by a Computer Science degree.
                     </p>
                   </div>
 
@@ -455,14 +512,6 @@ export default function App() {
                     >
                       <Download className="h-4 w-4" />
                       {downloadingCv ? 'Preparing PDF...' : 'Download CV (PDF)'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleModeSwitch('cv')}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
-                    >
-                      Customize layout in CV Studio
-                      <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
@@ -516,12 +565,12 @@ export default function App() {
               <div className="max-w-2xl mb-12">
                 <p className="text-xs font-medium text-blue-600 mb-2">Core Capabilities</p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-                  Built for remote Shopify &amp; e-commerce teams.
+                  How I can help your team.
                 </h2>
               </div>
 
               <div className="grid gap-6 md:grid-cols-3">
-                {SKILL_GROUPS.map((group, index) => (
+                {SKILL_GROUPS.filter((g) => g.id !== 'graphic-design').map((group, index) => (
                   <div
                     key={group.id}
                     className="rounded-2xl border border-slate-200 bg-white p-7 flex flex-col justify-between"
@@ -552,6 +601,15 @@ export default function App() {
                   </div>
                 ))}
               </div>
+
+              {SKILL_GROUPS.filter((g) => g.id === 'graphic-design').map((designGroup) => (
+                <p
+                  key={designGroup.id}
+                  className="mt-6 text-xs text-slate-500 leading-relaxed"
+                >
+                  Additional creative skills: {designGroup.items.join(' · ')}
+                </p>
+              ))}
             </div>
           </section>
 
@@ -567,10 +625,10 @@ export default function App() {
                   <div>
                     <p className="text-xs font-medium text-blue-600 mb-2">Get in Touch</p>
                     <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-                      Ready to join your Shopify or web engineering team.
+                      Looking for a reliable Shopify or web specialist?
                     </h2>
                     <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-                      Available immediately for full-time remote roles, technical Shopify administration, inventory workflow setup, and e-commerce web builds.
+                      Available immediately for remote roles, Shopify store administration, inventory workflow setup, and e-commerce web builds.
                     </p>
                   </div>
 
@@ -685,6 +743,7 @@ export default function App() {
                       <option value="Remote Shopify Developer">Remote Shopify Developer</option>
                       <option value="E-Commerce Web Developer">E-Commerce Web Developer</option>
                       <option value="Shopify Technical Specialist">Shopify Technical Specialist</option>
+                      <option value="Brand & Graphic Designer">Brand &amp; Graphic Designer</option>
                       <option value="Project Links Request">Request Website / Portfolio Links</option>
                     </select>
                   </div>
@@ -768,7 +827,7 @@ export default function App() {
               onClick={() => handleModeSwitch(activeMode === 'portfolio' ? 'cv' : 'portfolio')}
               className="font-medium text-slate-700 hover:text-blue-600 transition-colors cursor-pointer"
             >
-              {activeMode === 'portfolio' ? 'Open Printable CV Studio' : 'View Portfolio Website'}
+              {activeMode === 'portfolio' ? 'View & Download CV' : 'View Portfolio Website'}
             </button>
             <a
               href={`mailto:${PROFILE.email}`}
@@ -780,10 +839,14 @@ export default function App() {
         </div>
       </footer>
 
-      {/* LIGHTBOX MODAL */}
+      {/* LIGHTBOX MODALS */}
       <ProjectLightbox
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+      />
+      <DesignLightbox
+        design={selectedDesign}
+        onClose={() => setSelectedDesign(null)}
       />
     </div>
   );

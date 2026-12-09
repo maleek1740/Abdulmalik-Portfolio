@@ -15,6 +15,19 @@ export interface ProjectItem {
   featured?: boolean;
 }
 
+export interface DesignWorkItem {
+  id: string;
+  title: string;
+  discipline: string;
+  client: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  surfaceBg: string;
+  fitMode: 'cover' | 'contain';
+  wide?: boolean;
+}
+
 export interface ExperienceItem {
   id: string;
   role: string;
@@ -42,9 +55,9 @@ export const PROFILE = {
     'E-Commerce Web Developer',
     'Shopify Technical Specialist',
   ],
-  headline: 'Shopify stores and web systems built for clean operations.',
+  headline: 'I build and manage Shopify stores, websites, and smooth store operations.',
   summary:
-    'Computer Science graduate with 5+ years in sales, retail and operations; manages inventory and Shopify stores; builds websites and web-based systems; uses AI tools and web development to improve workflows and reduce errors; building Shop Link, an e-commerce technology startup.',
+    '5+ years of hands-on experience in sales, retail operations, and Shopify store management. I set up and run online stores, keep physical and digital inventory accurate, build websites and web tools, and use AI workflows to reduce mistakes—while building Shop Link, an e-commerce startup. Also available for graphic design and brand visuals. B.Sc. in Computer Science (2019).',
   education: {
     degree: 'B.Sc. Computer Science',
     institution: 'Adeleke University',
@@ -66,7 +79,7 @@ export const KPI_HIGHLIGHTS = [
   },
   {
     value: 'Shopify + SKU',
-    label: 'Warehouse-to-Storefront Sync',
+    label: 'Storefronts, Sync & Visuals',
   },
   {
     value: 'Immediate',
@@ -164,6 +177,106 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const GRAPHIC_DESIGNS: DesignWorkItem[] = [
+  {
+    id: 'fog-originals-banner',
+    title: 'FOG Originals — Multi-Brand Storefront Banner',
+    discipline: 'E-Commerce & Retail Branding',
+    client: 'FOG Originals',
+    description:
+      'Custom retail banner collage uniting the FOG Originals mark with curated luxury and streetwear brand curation for storefront and digital promotion.',
+    image: '/assets/aistudio/Untitled_Design_21c6dfb2.png',
+    imageAlt: 'FOG Originals multi-brand streetwear collage banner',
+    surfaceBg: 'bg-white',
+    fitMode: 'contain',
+    wide: true,
+  },
+  {
+    id: 'grandeza-asake-tour',
+    title: 'Grandeza Luxé — World Tour Poster (The O2, London)',
+    discipline: 'Event Poster & Key Visual',
+    client: 'Grandeza Luxé',
+    description:
+      'High-impact monochrome concert event poster featuring layered condensed display typography, spotlight portrait masking, and gold event details.',
+    image: '/assets/aistudio/WhatsApp_Image_2026-10-26_at_3.35.39_PM_8468033e.jpeg',
+    imageAlt: 'Grandeza Luxé Asake In God We Trust World Tour poster at The O2 London',
+    surfaceBg: 'bg-black',
+    fitMode: 'cover',
+  },
+  {
+    id: 'grandeza-afterparty',
+    title: 'Grandeza Luxé — Carbone Private Dinner Flyer',
+    discipline: 'Event Poster & Promotional Design',
+    client: 'Grandeza Luxé',
+    description:
+      'High-contrast luxury event invitation poster blending editorial display typography, warm gold accents, and venue photography.',
+    image: '/assets/aistudio/WhatsApp_Image_2026-10-26_at_3.35.37_PM_0a33521a.jpeg',
+    imageAlt: 'Grandeza Luxé After Party Private Dinner at Carbone promotional flyer',
+    surfaceBg: 'bg-slate-950',
+    fitMode: 'cover',
+  },
+  {
+    id: 'leek-ep-cover',
+    title: 'Leek — "Love\'s Gonna Get You Killed" EP Cover',
+    discipline: 'Editorial Cover Art & Typography',
+    client: 'Music Release Visual',
+    description:
+      'Distressed monochrome collage artwork pairing halftone portrait treatment, bold grotesk type, and red hand-drawn highlights.',
+    image: '/assets/aistudio/20e610e8-c230-4c8d-99cc-2d4ed04e96c7_828438d5.JPG',
+    imageAlt: 'Monochrome grunge EP cover art for Leek',
+    surfaceBg: 'bg-stone-900',
+    fitMode: 'cover',
+  },
+  {
+    id: 'rukkys-kitchen',
+    title: "Rukky's Kitchen — Culinary Brand Identity",
+    discipline: 'Logo & Brand Mark',
+    client: "Rukky's Kitchen",
+    description:
+      'Warm espresso-toned wordmark and cutlery emblem crafted for hospitality packaging, menus, and digital storefront branding.',
+    image: '/assets/aistudio/Rukky_s_8a4dec77.png',
+    imageAlt: "Rukky's Kitchen brown script logo with fork and spoon emblem",
+    surfaceBg: 'bg-white',
+    fitMode: 'contain',
+  },
+  {
+    id: 'ropheana-logo',
+    title: 'Ropheana — Script Signature Identity',
+    discipline: 'Logo & Wordmark Design',
+    client: 'Ropheana',
+    description:
+      'Clean white-on-black calligraphic monogram and star motif built for apparel tags, social headers, and boutique packaging.',
+    image: '/assets/aistudio/opheana_6b551a8f.png',
+    imageAlt: 'Ropheana white script logo on black background',
+    surfaceBg: 'bg-black',
+    fitMode: 'contain',
+  },
+  {
+    id: 'sarata-lahi',
+    title: 'Sarata Lahi — Interlocking SL Monogram',
+    discipline: 'Luxury Monogram Identity',
+    client: 'Sarata Lahi',
+    description:
+      'Metallic silver interlocking serif monogram designed for fashion and lifestyle brand stationery and product labeling.',
+    image: '/assets/aistudio/WhatsApp_Image_2026-10-26_at_3.35.38_PM__1__31caadaf.jpeg',
+    imageAlt: 'Sarata Lahi silver interlocking SL monogram logo',
+    surfaceBg: 'bg-white',
+    fitMode: 'contain',
+  },
+  {
+    id: 'urban-transit-mark',
+    title: 'Street Grid & Route Emblem',
+    discipline: 'Geometric Brand Illustration',
+    client: 'Concept Identity',
+    description:
+      'Minimalist line-art silhouette fusing urban street-grid geometry and location pins into an instantly recognizable transit icon.',
+    image: '/assets/aistudio/WhatsApp_Image_2026-10-26_at_3.35.39_PM__2__911db83a.jpeg',
+    imageAlt: 'Minimalist geometric street map emblem with location pins on dark background',
+    surfaceBg: 'bg-[#222222]',
+    fitMode: 'contain',
+  },
+];
+
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'fog-originals',
@@ -225,6 +338,17 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Frontend and backend web development fundamentals',
       'Workflow and process optimization',
       'AI tools and automation',
+    ],
+  },
+  {
+    id: 'graphic-design',
+    title: 'Graphic Design & Branding',
+    description: 'Visual identity systems, retail storefront banners, and promotional design.',
+    items: [
+      'Logo & brand identity design',
+      'Storefront banners & campaign graphics',
+      'Event flyers & editorial cover art',
+      'Visual layout & typography',
     ],
   },
   {

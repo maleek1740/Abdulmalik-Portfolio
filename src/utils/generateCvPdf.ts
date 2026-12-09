@@ -156,45 +156,45 @@ export async function downloadCvPdf(options: PdfOptions = {}): Promise<void> {
     doc.text(PROFILE.education.year, 12, sideY);
 
     // Core Skills
-    sideY += 8;
-    doc.line(12, sideY, sidebarW - 10, sideY);
     sideY += 6;
+    doc.line(12, sideY, sidebarW - 10, sideY);
+    sideY += 5.5;
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.2);
     doc.setTextColor(148, 163, 184);
     doc.text('CORE SKILLS', 12, sideY);
-    sideY += 5.5;
+    sideY += 5;
 
     SKILL_GROUPS.forEach((group) => {
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.5);
+      doc.setFontSize(8);
       doc.setTextColor(255, 255, 255);
       doc.text(group.title, 12, sideY);
-      sideY += 4;
+      sideY += 3.6;
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8);
+      doc.setFontSize(7.6);
       doc.setTextColor(203, 213, 225);
       group.items.forEach((skill) => {
         const wrapped = doc.splitTextToSize(`• ${skill}`, sidebarW - 22);
         doc.text(wrapped, 12, sideY);
-        sideY += wrapped.length * 3.6 + 0.8;
+        sideY += wrapped.length * 3.3 + 0.5;
       });
-      sideY += 2.5;
+      sideY += 2;
     });
 
     if (showAvailability) {
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
+      doc.setFontSize(7.8);
       doc.setTextColor(255, 255, 255);
-      doc.text('AVAILABILITY', 12, 276);
+      doc.text('AVAILABILITY', 12, 279);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(203, 213, 225);
       const availWrapped = doc.splitTextToSize(
         'Immediate start · Open to remote Shopify & e-commerce roles globally.',
         sidebarW - 22
       );
-      doc.text(availWrapped, 12, 281);
+      doc.text(availWrapped, 12, 283.5);
     }
 
     // Main Right Column
